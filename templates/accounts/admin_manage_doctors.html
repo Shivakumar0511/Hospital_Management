@@ -1,0 +1,260 @@
+{% include "accounts/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+/* ===== ROOT VARIABLES ===== */
+:root{
+    --primary:#0a6ebd;
+    --primary-dark:#002b5b;
+    --bg:#f1f5f9;
+    --card:#ffffff;
+    --text-dark:#0f172a;
+    --text-muted:#64748b;
+    --border:#e2e8f0;
+}
+
+/* ===== GLOBAL ===== */
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Poppins, Segoe UI, sans-serif;
+    background:var(--bg);
+}
+
+/* ================= SIDEBAR ================= */
+/*.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    height:100vh;
+    width:240px;
+    background:linear-gradient(180deg, var(--primary), var(--primary-dark));
+    color:white;
+    padding:30px 20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-weight:700;
+    letter-spacing:0.5px;
+}
+
+.sidebar a{
+    display:block;
+    color:#eaf2ff;
+    text-decoration:none;
+    padding:12px 18px;
+    border-radius:10px;
+    margin-bottom:12px;
+    font-weight:500;
+    transition:all 0.3s ease;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.15);
+    transform:translateX(6px);
+} */
+
+/* ================= MAIN ================= */
+.main{
+    margin-left:260px;
+    padding:35px;
+}
+
+/* ================= HEADER ================= */
+.header{
+    background:var(--card);
+    padding:25px 30px;
+    border-radius:14px;
+    margin-bottom:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.header h2{
+    margin:0;
+    color:var(--text-dark);
+}
+
+.header p{
+    margin-top:6px;
+    color:var(--text-muted);
+}
+
+/* ================= TABLE CARD ================= */
+.table-container{
+    background:var(--card);
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.1);
+    overflow-x:auto;
+}
+
+/* ================= TABLE ================= */
+.doctor-table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:900px;
+}
+
+.doctor-table th{
+    background:#eaf2ff;
+    color:var(--primary-dark);
+    padding:16px;
+    font-weight:600;
+    font-size:14px;
+}
+
+.doctor-table td{
+    padding:16px;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+    color:#334155;
+}
+
+.doctor-table tr:hover{
+    background:#f8fafc;
+}
+
+/* ================= IMAGE ================= */
+.doc-img{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    border:2px solid var(--primary);
+    object-fit:cover;
+}
+
+.no-img{
+    font-size:12px;
+    color:#94a3b8;
+}
+
+/* ================= STATUS ================= */
+.status{
+    padding:6px 14px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:600;
+    text-transform:uppercase;
+    display:inline-block;
+}
+
+.status.active{
+    background:#bbf7d0;
+    color:#166534;
+}
+
+.status.inactive{
+    background:#fecaca;
+    color:#7f1d1d;
+}
+
+/* ================= BUTTON ================= */
+.action-btn{
+    padding:7px 16px;
+    border-radius:20px;
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:600;
+    display:inline-block;
+    transition:all 0.3s ease;
+}
+
+.action-btn:hover{
+    opacity:0.9;
+    transform:translateY(-2px);
+}
+
+/* ================= EMPTY ================= */
+.empty-row td{
+    padding:25px;
+    color:#94a3b8;
+    font-style:italic;
+    text-align:center;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+    .sidebar{
+        width:200px;
+    }
+    .main{
+        margin-left:220px;
+    }
+}
+</style>
+    <title>Manage Doctors</title>
+</head>
+<body>
+
+{% include "accounts/admin_side_bar.html" %}
+
+
+<div class="main">
+    <div class="header">
+        <h2>Manage Doctors</h2>
+        <p>View & control registered doctors</p>
+    </div>
+
+    <div class="table-container">
+        <table class="doctor-table">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Experience</th>
+                    <th>Fee</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for doctor in doctors %}
+                <tr>
+                    <td>
+                        {% if doctor.photo %}
+                            <img src="{{ doctor.photo.url }}" class="doc-img">
+                        {% else %}
+                            <span class="no-img">N/A</span>
+                        {% endif %}
+                    </td>
+                    <td>Dr. {{ doctor.name }}</td>
+                    <td>{{ doctor.specialization }}</td>
+                    <td>{{ doctor.experience }} yrs</td>
+                    <td>₹{{ doctor.consultation_fee }}</td>
+                    <td>
+                        {% if doctor.is_available %}
+                            <span class="status active">Active</span>
+                        {% else %}
+                            <span class="status inactive">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'toggle_doctor_status' doctor.id %}"
+                           class="action-btn toggle">
+                           {% if doctor.is_available %}Deactivate{% else %}Activate{% endif %}
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr class="empty-row">
+                    <td colspan="7">No doctors found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+{% extends "accounts/index.html" %}
+
+{% block title %}
+    <title>Admin Dashboard</title>
+{% endblock title %}
+
+{% block style %}
+<style>
+
+/* Page basic settings */
+body{
+    margin:0;
+    background:#f1f5f9;
+    font-family:Poppins, Segoe UI, sans-serif;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:250px;
+    height:100vh;
+    background:linear-gradient(180deg, #0a6ebd, #002b5b);
+    color:white;
+    padding-top:30px;
+    padding-bottom:30px;
+    padding-left:22px;
+    padding-right:22px;
+}
+
+/* Sidebar heading */
+.sidebar h2{
+    text-align:center;
+    margin-bottom:45px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+/* Sidebar links */
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#eaf2ff;
+    text-decoration:none;
+    padding-top:14px;
+    padding-bottom:14px;
+    padding-left:18px;
+    padding-right:18px;
+    border-radius:12px;
+    margin-bottom:12px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+/* Sidebar hover */
+.sidebar a:hover{
+    background:rgba(255,255,255,0.18);
+    transform:translateX(8px);
+}
+
+/* ================= MAIN CONTENT ================= */
+.main{
+    margin-left:270px;
+    padding:40px;
+}
+
+/* Header section */
+.header{
+    background:#ffffff;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0px 12px 30px rgba(0,0,0,0.08);
+    margin-bottom:35px;
+}
+
+/* Header title */
+.header h2{
+    margin:0;
+    color:#0f172a;
+}
+
+/* Header paragraph */
+.header p{
+    margin-top:6px;
+    color:#64748b;
+}
+
+/* ================= DASHBOARD CARDS ================= */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:30px;
+}
+
+/* Card box */
+.card{
+    background:#ffffff;
+    padding:35px;
+    border-radius:16px;
+    box-shadow:0px 15px 40px rgba(0,0,0,0.12);
+    transition:0.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Card background layer */
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:linear-gradient(135deg, #38bdf8, #0a6ebd);
+    opacity:0.08;
+}
+
+/* Card hover effect */
+.card:hover{
+    transform:translateY(-12px);
+    box-shadow:0px 25px 60px rgba(0,0,0,0.2);
+}
+
+/* Card title */
+.card h3{
+    font-size:16px;
+    color:#475569;
+    margin-bottom:15px;
+}
+
+/* Card number */
+.card p{
+    font-size:36px;
+    font-weight:700;
+    color:#0a6ebd;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+    .sidebar{
+        width:210px;
+    }
+
+    .main{
+        margin-left:230px;
+        padding:25px;
+    }
+}
+
+</style>
+
+
+{% endblock style %}
+
+{% block content %}
+
+{% include "accounts/admin_side_bar.html" %}
+
+<div class="main">
+    <div class="header">
+        <h2>Admin Dashboard</h2>
+        <p>Welcome back, Admin 👋</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Doctors</h3>
+            <p>{{ total_doctors }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Patients</h3>
+            <p>{{ total_patients }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Appointments</h3>
+            <p>{{ total_appointments }}</p>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

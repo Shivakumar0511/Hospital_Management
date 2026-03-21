@@ -1,0 +1,189 @@
+{% include "accounts/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+ /* Layout */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f7fb;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: linear-gradient(180deg, #002b5b, #0a6ebd);
+    color: #fff;
+    position: fixed;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4fc3f7;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main */
+.main {
+    margin-left: 240px;
+    padding: 40px;
+}
+
+/* Header */
+.header h2 {
+    color: #002b5b;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* Table Card */
+.table-container {
+    background: #fff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+/* Table */
+.appt-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.appt-table th {
+    background: #0a6ebd;
+    color: #fff;
+    padding: 14px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.appt-table td {
+    padding: 14px;
+    border-bottom: 1px solid #eef2f7;
+    font-size: 14px;
+}
+
+.appt-table tr:hover {
+    background: #f1f7ff;
+}
+
+/* Status Badge */
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Status Colors */
+.status-badge.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-badge.approved {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-badge.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Empty */
+.empty-row {
+    text-align: center;
+    color: #64748b;
+    padding: 20px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+    </style>
+    <title>My Appointments</title>
+</head>
+<body>
+
+{% include "accounts/patient_side_bar.html" %}
+
+<div class="main">
+    <div class="header">
+        <h2>📅 My Appointments</h2>
+        <p>View your appointment history and status</p>
+    </div>
+
+    <div class="table-container">
+        <table class="appt-table">
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Specialization</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for appt in appointments %}
+                <tr>
+                    <td>👨‍⚕️ Dr. {{ appt.doctor.name }}</td>
+                    <td>{{ appt.doctor.specialization }}</td>
+                    <td>{{ appt.appointment_date }}</td>
+                    <td>{{ appt.appointment_time }}</td>
+                    <td>
+                        <span class="status-badge {{ appt.status|lower }}">
+                            {{ appt.status }}
+                        </span>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-row">
+                        No appointments found
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+</body>
+</html>

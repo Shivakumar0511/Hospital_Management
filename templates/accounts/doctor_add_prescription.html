@@ -1,0 +1,146 @@
+{% include "accounts/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+   /* Main layout */
+.main {
+    margin-left: 240px;
+    padding: 40px;
+    background: #f4f6f9;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.1);
+}
+
+.header h2 {
+    color: #0a6ebd;
+}
+
+/* Form Card */
+.form-card {
+    max-width: 600px;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.12);
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    resize: vertical;
+    transition: 0.3s;
+}
+
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #0a6ebd;
+    box-shadow: 0 0 0 3px rgba(10,110,189,.2);
+    outline: none;
+}
+
+/* Save Button */
+.save-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #38bdf8, #0a6ebd);
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(56,189,248,.5);
+}
+
+/* Active Sidebar */
+.sidebar a.active {
+    background: #0a6ebd;
+}
+
+    </style>
+    <title>Add Prescription</title>
+    
+</head>
+<body>
+
+{% include "accounts/doctor_side_bar.html" %}
+
+<div class="main">
+    <div class="header">
+        <h2>💊 Add Prescription</h2>
+        <p>Create and save a prescription for a patient</p>
+    </div>
+
+    <div class="form-card">
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>🧑‍🤝‍🧑 Patient</label>
+                <select name="patient" required>
+                    <option value="">-- Select Patient --</option>
+                    {% for patient in patients %}
+                        <option value="{{ patient.id }}">{{ patient.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>🩺 Diagnosis</label>
+                <textarea name="diagnosis" placeholder="Enter diagnosis details" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>💊 Medicines</label>
+                <textarea name="medicines"
+                          placeholder="Paracetamol 500mg – 2 times/day – 5 days"
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>📌 Instructions</label>
+                <textarea name="instructions"
+                          placeholder="After food, drink plenty of water"></textarea>
+            </div>
+
+            <button type="submit" class="save-btn">
+                💾 Save Prescription
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

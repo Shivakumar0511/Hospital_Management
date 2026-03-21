@@ -1,0 +1,252 @@
+{% include "accounts/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+
+/* Page basic setup */
+body{
+    margin:0;
+    font-family:Poppins, Segoe UI, sans-serif;
+    background:#f1f5f9;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    height:100vh;
+    width:240px;
+    background:linear-gradient(180deg, #0a6ebd, #002b5b);
+    color:white;
+    padding-top:30px;
+    padding-bottom:30px;
+    padding-left:20px;
+    padding-right:20px;
+}
+
+/* Sidebar heading */
+.sidebar h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-weight:700;
+}
+
+/* Sidebar links */
+.sidebar a{
+    display:block;
+    color:#eaf2ff;
+    text-decoration:none;
+    padding-top:12px;
+    padding-bottom:12px;
+    padding-left:18px;
+    padding-right:18px;
+    border-radius:10px;
+    margin-bottom:12px;
+    transition:0.3s;
+}
+
+/* Sidebar hover effect */
+.sidebar a:hover{
+    background:rgba(255,255,255,0.15);
+    transform:translateX(6px);
+}
+
+/* ================= MAIN CONTENT ================= */
+.main{
+    margin-left:260px;
+    padding:35px;
+}
+
+/* Header box */
+.header{
+    background:white;
+    padding-top:25px;
+    padding-bottom:25px;
+    padding-left:30px;
+    padding-right:30px;
+    border-radius:14px;
+    margin-bottom:25px;
+    box-shadow:0px 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Header text */
+.header h2{
+    margin:0;
+    color:#0f172a;
+}
+
+/* ================= TABLE ================= */
+.appt-table{
+    width:100%;
+    background:white;
+    border-radius:14px;
+    border-collapse:collapse;
+    overflow:hidden;
+    box-shadow:0px 15px 40px rgba(0,0,0,0.1);
+}
+
+/* Table header */
+.appt-table th{
+    background:#eaf2ff;
+    color:#002b5b;
+    text-align:left;
+    padding:16px;
+    font-weight:600;
+}
+
+/* Table data */
+.appt-table td{
+    padding:16px;
+    border-bottom:1px solid #e2e8f0;
+    font-size:14px;
+}
+
+/* Table row hover */
+.appt-table tr:hover{
+    background:#f8fafc;
+}
+
+/* ================= STATUS LABELS ================= */
+.status{
+    padding-top:6px;
+    padding-bottom:6px;
+    padding-left:14px;
+    padding-right:14px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:600;
+    text-transform:uppercase;
+}
+
+/* Status colors */
+.status.pending{
+    background:#fde68a;
+    color:#92400e;
+}
+
+.status.approved{
+    background:#bbf7d0;
+    color:#166534;
+}
+
+.status.completed{
+    background:#c7d2fe;
+    color:#1e3a8a;
+}
+
+.status.cancelled{
+    background:#fecaca;
+    color:#7f1d1d;
+}
+
+/* ================= BUTTONS ================= */
+.btn{
+    padding-top:7px;
+    padding-bottom:7px;
+    padding-left:14px;
+    padding-right:14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    text-decoration:none;
+    margin-right:6px;
+    display:inline-block;
+    transition:0.3s;
+}
+
+/* Button colors */
+.approve{
+    background:#22c55e;
+    color:white;
+}
+
+.cancel{
+    background:#ef4444;
+    color:white;
+}
+
+.complete{
+    background:#6366f1;
+    color:white;
+}
+
+/* Button hover */
+.btn:hover{
+    opacity:0.85;
+    transform:translateY(-2px);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+    .sidebar{
+        width:200px;
+    }
+
+    .main{
+        margin-left:220px;
+    }
+}
+
+</style>
+
+
+    <title>Manage Appointments</title>
+</head>
+<body>
+    
+{% include "accounts/admin_side_bar.html" %}
+
+
+<div class="main">
+    <div class="header">
+        <h2>Manage Appointments</h2>
+    </div>
+
+    <table class="appt-table">
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for appt in appointments %}
+        <tr>
+            <td>{{ appt.patient.name }}</td>
+            <td>Dr. {{ appt.doctor.name }}</td>
+            <td>{{ appt.appointment_date }}</td>
+            <td>{{ appt.appointment_time }}</td>
+            <td>
+                <span class="status {{ appt.status|lower }}">
+                    {{ appt.status }}
+                </span>
+            </td>
+            <td>
+                {% if appt.status == "Pending" %}
+                    <a href="{% url 'update_appointment_status' appt.id 'Approved' %}" class="btn approve">Approve</a>
+                    <a href="{% url 'update_appointment_status' appt.id 'Cancelled' %}" class="btn cancel">Reject</a>
+                {% elif appt.status == "Approved" %}
+                    <a href="{% url 'update_appointment_status' appt.id 'Completed' %}" class="btn complete">Complete</a>
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" style="text-align:center;padding:20px;">
+                No appointments found.
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+
+</body>
+</html>

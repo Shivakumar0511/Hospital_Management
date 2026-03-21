@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body{
+    margin:0;
+    background:#f1f5f9;
+    font-family:Poppins, Segoe UI, sans-serif;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:250px;
+    height:100vh;
+    background:linear-gradient(180deg, #0a6ebd, #002b5b);
+    color:white;
+    padding-top:30px;
+    padding-bottom:30px;
+    padding-left:22px;
+    padding-right:22px;
+}
+
+/* Sidebar heading */
+.sidebar h2{
+    text-align:center;
+    margin-bottom:45px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+/* Sidebar links */
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#eaf2ff;
+    text-decoration:none;
+    padding-top:14px;
+    padding-bottom:14px;
+    padding-left:18px;
+    padding-right:18px;
+    border-radius:12px;
+    margin-bottom:12px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+/* Sidebar hover */
+.sidebar a:hover{
+    background:rgba(255,255,255,0.18);
+    transform:translateX(8px);
+}
+
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Admin</h2>
+        <a href="{% url 'admin_dashboard' %}">📊 Dashboard</a>
+        <a href="{% url 'admin_manage_doctors' %}">👨‍⚕️ Manage Doctors</a>
+        <a href="{% url 'admin_manage_patients' %}">🧑‍🤝‍🧑 Manage Patients</a>
+        <a href="{% url 'admin_appointments' %}">📅 Appointments</a>
+        <a href="{% url 'logout' %}">🚪 Logout</a>
+    </div>
+</body>
+</html>

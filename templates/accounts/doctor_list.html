@@ -1,0 +1,176 @@
+{% include "accounts/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Doctors</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .header h2 {
+            color: #002b5b;
+            font-size: 30px;
+        }
+
+        .header p {
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        /* Container */
+        .doctor-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            padding: 40px;
+        }
+
+        /* Card */
+        .doctor-card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 14px 35px rgba(0,0,0,0.12);
+            transition: 0.3s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Image */
+        .doctor-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #0a6ebd;
+            margin-bottom: 14px;
+        }
+
+        /* Info */
+        .doctor-card h3 {
+            color: #0a6ebd;
+            margin-bottom: 4px;
+        }
+
+        .spec {
+            font-weight: 600;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .exp {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .fee {
+            margin: 14px 0;
+            font-weight: 700;
+            font-size: 16px;
+            color: #16a34a;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #38bdf8, #0a6ebd);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            box-shadow: 0 10px 25px rgba(56,189,248,.5);
+        }
+
+        .btn.disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Back */
+        .back {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .doctor-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>👨‍⚕️ Our Doctors</h2>
+    <p>Meet our experienced medical specialists</p>
+</div>
+
+<div class="doctor-container">
+{% for doctor in doctors %}
+    <div class="doctor-card">
+
+        {% if doctor.photo %}
+            <img src="{{ doctor.photo.url }}">
+        {% else %}
+            <img src="{% static 'images/default_doctor.png' %}">
+        {% endif %}
+
+        <h3>Dr. {{ doctor.name }}</h3>
+        <p class="spec">{{ doctor.specialization }}</p>
+        <p class="exp">🧠 {{ doctor.experience }}+ years experience</p>
+        <p class="fee">₹ {{ doctor.consultation_fee }}</p>
+
+        {% if user.is_authenticated and user.patient %}
+            <a href="{% url 'book_appointment' %}" class="btn">
+                📅 Book Appointment
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}?next={% url 'book_appointment' %}"
+               class="btn disabled">
+               🔒 Login to Book
+            </a>
+        {% endif %}
+
+    </div>
+{% empty %}
+    <p>No doctors available</p>
+{% endfor %}
+
+    <div class="back">
+        <a href="{% url 'home' %}" class="btn">⬅ Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

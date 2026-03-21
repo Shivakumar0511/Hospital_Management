@@ -1,0 +1,188 @@
+{% include "accounts/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: linear-gradient(180deg, #002b5b, #0a6ebd);
+    color: #fff;
+    position: fixed;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4fc3f7;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main */
+.main {
+    margin-left: 240px;
+    padding: 40px;
+}
+
+/* Header */
+.header {
+    background: #ffffff;
+    padding: 22px 26px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.header h2 {
+    color: #002b5b;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 6px;
+}
+
+/* Table Card */
+.table-card {
+    background: #ffffff;
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.08);
+}
+
+/* Table */
+.visit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.visit-table thead {
+    background: #0a6ebd;
+    color: #ffffff;
+}
+
+.visit-table th,
+.visit-table td {
+    padding: 14px 12px;
+    text-align: center;
+}
+
+.visit-table tbody tr {
+    border-bottom: 1px solid #eef2f7;
+}
+
+.visit-table tbody tr:hover {
+    background: #f1f7ff;
+}
+
+/* Status Badge */
+.status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.completed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+/* Empty */
+.empty-row td {
+    padding: 22px;
+    font-style: italic;
+    color: #64748b;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+    .visit-table {
+        font-size: 12px;
+    }
+}
+
+    </style>
+    <title>Visit History</title>
+</head>
+<body>
+{% include "accounts/patient_side_bar.html" %}
+
+<div class="main">
+    <div class="header">
+        <h2>🕒 Visit History</h2>
+        <p>Your completed hospital visits</p>
+    </div>
+
+    <div class="table-card">
+        <table class="visit-table">
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Specialization</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for v in visits %}
+                <tr>
+                    <td>👨‍⚕️ Dr. {{ v.doctor.name }}</td>
+                    <td>{{ v.doctor.specialization }}</td>
+                    <td>{{ v.appointment_date }}</td>
+                    <td>{{ v.appointment_time }}</td>
+                    <td>
+                        <span class="status completed">Completed</span>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr class="empty-row">
+                    <td colspan="5">No visit history available</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+</body>
+</html>

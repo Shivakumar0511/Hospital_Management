@@ -1,0 +1,210 @@
+{% include "accounts/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Layout */
+        body {
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #002b5b;
+            position: fixed;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px 25px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover {
+            background: #0a6ebd;
+        }
+
+        .main {
+            margin-left:270px;
+            padding:40px;
+        }
+
+        .header {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        }
+
+        .card h3 {
+            color: #0a6ebd;
+            margin-bottom: 10px;
+        }
+
+        body {
+    background: #f4f6f9;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header */
+.header {
+    background: white;
+    padding: 18px 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.header h2 {
+    color: #002b5b;
+}
+
+/* Table Container */
+.table-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Patient Table */
+.patient-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.patient-table thead {
+    background: #0a6ebd;
+    color: white;
+}
+
+.patient-table th,
+.patient-table td {
+    padding: 14px 12px;
+    text-align: center;
+}
+
+.patient-table tbody tr {
+    border-bottom: 1px solid #eee;
+}
+
+.patient-table tbody tr:hover {
+    background: #f1f7ff;
+}
+
+/* Patient Image */
+.pat-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0a6ebd;
+}
+
+.no-img {
+    font-size: 12px;
+    color: #777;
+}
+
+/* Empty State */
+.empty-row td {
+    padding: 20px;
+    font-style: italic;
+    color: #777;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .patient-table {
+        font-size: 12px;
+    }
+}
+
+    </style>
+    <title>My Patients</title>
+    <link rel="stylesheet" href="{% static 'css/doctor_patients.css' %}">
+</head>
+<body>
+
+{% include "accounts/doctor_side_bar.html" %}
+
+<div class="main">
+    <div class="header">
+        <h2>My Patients</h2>
+        <p>Patients who booked appointments with you</p>
+    </div>
+
+    <div class="table-container">
+        <table class="patient-table">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for p in patients %}
+                <tr>
+                    <td>
+                        {% if p.patient__photo %}
+                            <img src="{{ p.patient__photo.url }}" class="pat-img">
+                        {% else %}
+                            <span class="no-img">N/A</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ p.patient__name }}</td>
+                    <td>{{ p.patient__age }}</td>
+                    <td>{{ p.patient__gender }}</td>
+                    <td>{{ p.patient__phone }}</td>
+                </tr>
+            {% empty %}
+                <tr class="empty-row">
+                    <td colspan="5">No patients found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

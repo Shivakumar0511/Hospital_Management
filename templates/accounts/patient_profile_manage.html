@@ -1,0 +1,265 @@
+{% include "accounts/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: linear-gradient(180deg, #002b5b, #0a6ebd);
+    color: #fff;
+    position: fixed;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4fc3f7;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main */
+.main {
+    margin-left: 240px;
+    padding: 40px;
+}
+
+/* Header */
+.header {
+    background: #ffffff;
+    padding: 22px 26px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.header h2 {
+    color: #002b5b;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 6px;
+}
+
+/* Profile Card */
+.profile-card {
+    background: #ffffff;
+    padding: 35px;
+    max-width: 720px;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+/* Photo */
+.photo-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.profile-img,
+.no-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+}
+
+.profile-img {
+    object-fit: cover;
+    border: 3px solid #0a6ebd;
+}
+
+.no-photo {
+    background: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+    margin: auto;
+}
+
+/* Upload */
+.upload-btn {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #0a6ebd;
+    cursor: pointer;
+}
+
+/* Form Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* Inputs */
+.form-group label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0a6ebd;
+    box-shadow: 0 0 0 3px rgba(10,110,189,.2);
+    outline: none;
+}
+
+/* Button */
+.save-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #38bdf8, #0a6ebd);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(56,189,248,.5);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+    <title>My Profile</title>
+</head>
+<body>
+{% include "accounts/patient_side_bar.html" %}
+
+<div class="main">
+    <div class="header">
+        <h2>👤 My Profile</h2>
+        <p>View and update your personal details</p>
+    </div>
+
+    <div class="profile-card">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- PHOTO -->
+            <div class="photo-section">
+                {% if patient.photo %}
+                    <img src="{{ patient.photo.url }}" class="profile-img">
+                {% else %}
+                    <div class="no-photo">No Photo</div>
+                {% endif %}
+                <label class="upload-btn">
+                    📷 Change Photo
+                    <input type="file" name="photo" hidden>
+                </label>
+            </div>
+
+            <!-- FORM GRID -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" value="{{ patient.name }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="age" value="{{ patient.age }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="Male" {% if patient.gender == "Male" %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if patient.gender == "Female" %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if patient.gender == "Other" %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" name="phone" value="{{ patient.phone }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" value="{{ patient.email }}" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>🩺 Medical History</label>
+                <textarea name="medical_history" placeholder="Any previous illness, allergies, etc.">{{ patient.medical_history }}</textarea>
+            </div>
+
+            <button type="submit" class="save-btn">
+                💾 Update Profile
+            </button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

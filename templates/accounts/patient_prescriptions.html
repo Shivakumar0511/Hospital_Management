@@ -1,0 +1,183 @@
+{% include "accounts/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: linear-gradient(180deg, #002b5b, #0a6ebd);
+    color: #fff;
+    position: fixed;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4fc3f7;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main */
+.main {
+    margin-left: 240px;
+    padding: 40px;
+}
+
+/* Header */
+.header {
+    background: #ffffff;
+    padding: 20px 25px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.header h2 {
+    color: #002b5b;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* Prescription List */
+.prescription-list {
+    display: grid;
+    gap: 20px;
+}
+
+/* Prescription Card */
+.prescription-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.prescription-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.card-header h3 {
+    color: #0a6ebd;
+}
+
+.specialization {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.date {
+    font-size: 13px;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+/* Card Body */
+.card-body p {
+    font-size: 14px;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+/* Empty */
+.empty {
+    font-size: 15px;
+    color: #64748b;
+    font-style: italic;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+    </style>
+    <title>My Prescriptions</title>
+    
+</head>
+<body>
+
+{% include "accounts/patient_side_bar.html" %}
+
+<div class="main">
+    <div class="header">
+        <h2>💊 My Prescriptions</h2>
+        <p>View prescriptions provided by your doctor</p>
+    </div>
+
+    <div class="prescription-list">
+        {% for p in prescriptions %}
+        <div class="prescription-card">
+            <div class="card-header">
+                <div>
+                    <h3>👨‍⚕️ Dr. {{ p.doctor.name }}</h3>
+                    <span class="specialization">{{ p.doctor.specialization }}</span>
+                </div>
+                <span class="date">{{ p.created_at|date:"d M Y" }}</span>
+            </div>
+
+            <div class="card-body">
+                <p><strong>🩺 Diagnosis</strong><br>{{ p.diagnosis }}</p>
+                <p><strong>💊 Medicines</strong><br>{{ p.medicines }}</p>
+
+                {% if p.instructions %}
+                    <p><strong>📌 Instructions</strong><br>{{ p.instructions }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+            <p class="empty">No prescriptions available.</p>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

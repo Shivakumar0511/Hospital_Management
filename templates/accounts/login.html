@@ -1,0 +1,185 @@
+{% extends "accounts/index.html" %}
+
+{% block title %}
+<title>Login | Hospital Management System</title>
+{% endblock title %}
+
+{% block style %}
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #0a6ebd, #002b5b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container */
+.login-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Card */
+.login-card {
+    background: #ffffff;
+    width: 380px;
+    padding: 42px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+    animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Branding */
+.login-logo {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.login-card h2 {
+    color: #0a6ebd;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 26px;
+}
+
+/* Inputs */
+.input-group {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #0a6ebd;
+    box-shadow: 0 0 0 3px rgba(10,110,189,.2);
+    outline: none;
+}
+
+/* Button */
+.login-card button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #38bdf8, #0a6ebd);
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.login-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(56,189,248,.5);
+}
+
+/* Messages */
+.message {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.message.success {
+    color: #16a34a;
+}
+
+.message.error {
+    color: #dc2626;
+}
+
+/* Register */
+.register-link {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #0a6ebd;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .login-card {
+        width: 90%;
+        padding: 32px;
+    }
+}
+</style>
+{% endblock style %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-logo">🏥</div>
+
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login to your Hospital Management account</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message success">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        {% if error %}
+            <p class="message error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <input type="text" name="username" placeholder="👤 Username" required>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" placeholder="🔒 Password" required>
+            </div>
+
+            <button type="submit">🔐 Login</button>
+        </form>
+
+        <p class="register-link">
+            Don’t have an account?
+            <a href="{% url 'register' %}">Register</a>
+        </p>
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,240 @@
+{% include "accounts/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family:Poppins, Segoe UI, sans-serif;
+        }
+
+        /* Layout */
+        body {
+            background: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #002b5b;
+            position: fixed;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px 25px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover {
+            background: #0a6ebd;
+        }
+
+        .main {
+            margin-left:270px;
+            padding:40px;
+        }
+
+        .header {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+        }
+
+        .card h3 {
+            color: #0a6ebd;
+            margin-bottom: 10px;
+        }
+
+        body {
+    background: #f4f6f9;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Header */
+.header {
+    background: white;
+    padding: 18px 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.header h2 {
+    color: #002b5b;
+}
+
+/* Table Container */
+.table-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Appointment Table */
+.appt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.appt-table thead {
+    background: #0a6ebd;
+    color: white;
+}
+
+.appt-table th,
+.appt-table td {
+    padding: 14px 12px;
+    text-align: center;
+}
+
+.appt-table tbody tr {
+    border-bottom: 1px solid #eee;
+}
+
+.appt-table tbody tr:hover {
+    background: #f1f7ff;
+}
+
+/* Status Badges */
+.status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+}
+
+.status.pending { background: #f39c12; }
+.status.approved { background: #2ecc71; }
+.status.completed { background: #3498db; }
+.status.cancelled { background: #e74c3c; }
+
+/* Buttons */
+.action-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    text-decoration: none;
+    color: white;
+    margin: 2px;
+}
+
+.action-btn.approve { background: #2ecc71; }
+.action-btn.cancel { background: #e74c3c; }
+.action-btn.complete { background: #0a6ebd; }
+
+.action-btn:hover {
+    opacity: 0.85;
+}
+
+/* Empty */
+.empty-row td {
+    padding: 20px;
+    font-style: italic;
+    color: #777;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .appt-table {
+        font-size: 12px;
+    }
+}
+
+    </style>
+    <title>My Appointments</title>
+</head>
+<body>
+
+{% include "accounts/doctor_side_bar.html" %}
+
+<div class="main">
+    <div class="header">
+        <h2>My Appointments</h2>
+        <p>Manage patient appointments</p>
+    </div>
+
+    <div class="table-container">
+        <table class="appt-table">
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Phone</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for appt in appointments %}
+                <tr>
+                    <td>{{ appt.patient.name }}</td>
+                    <td>{{ appt.patient.phone }}</td>
+                    <td>{{ appt.appointment_date }}</td>
+                    <td>{{ appt.appointment_time }}</td>
+                    <td>
+                        <span class="status {{ appt.status|lower }}">
+                            {{ appt.status }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if appt.status == "Pending" %}
+                            <a href="{% url 'doctor_update_appointment_status' appt.id 'Approved' %}"
+                               class="action-btn approve">Approve</a>
+                            <a href="{% url 'doctor_update_appointment_status' appt.id 'Cancelled' %}"
+                               class="action-btn cancel">Cancel</a>
+
+                        {% elif appt.status == "Approved" %}
+                            <a href="{% url 'doctor_update_appointment_status' appt.id 'Completed' %}"
+                               class="action-btn complete">Complete</a>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr class="empty-row">
+                    <td colspan="6">No appointments found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

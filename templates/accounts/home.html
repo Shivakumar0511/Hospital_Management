@@ -1,0 +1,257 @@
+{% extends "accounts/index.html" %}
+
+{% block title %}
+     <title>Hospital Management System</title>
+{% endblock title %}
+   
+
+{% block style %}
+<style>
+:root {
+    --primary: #0a6ebd;
+    --secondary: #002b5b;
+    --light: #f8fafc;
+    --dark: #0f172a;
+    --radius: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+/* ================= HERO ================= */
+.hero {
+    position: relative;
+    height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+        url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3") center/cover;
+    filter: blur(6px);
+    transform: scale(1.1);
+    z-index: -1;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 720px;
+    padding: 40px;
+    animation: fadeUp .8s ease;
+}
+
+.hero h1 {
+    font-size: 3.4rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    margin-bottom: 35px;
+    opacity: .95;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    display: inline-block;
+    padding: 14px 38px;
+    background: linear-gradient(135deg, #38bdf8, #0a6ebd);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: .3s ease;
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+
+/* ================= FEATURES ================= */
+.features {
+    padding: 90px 40px;
+    background: var(--light);
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 2.6rem;
+    margin-bottom: 60px;
+    color: var(--dark);
+}
+
+.feature-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 35px;
+}
+
+/* Card */
+.card {
+    background: #fff;
+    padding: 38px 28px;
+    border-radius: var(--radius);
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+    transition: .35s ease;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 55px rgba(0,0,0,.18);
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.card p {
+    font-size: .96rem;
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* Card Button */
+.card-btn {
+    font-size: 14px;
+    padding: 10px 26px;
+}
+
+/* ================= CTA ================= */
+.cta {
+    background: linear-gradient(135deg, #0a6ebd, #002b5b);
+    color: #fff;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.cta h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    font-size: 1.1rem;
+    margin-bottom: 35px;
+    opacity: .95;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #020617;
+    color: #cbd5f5;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+    .features {
+        padding: 60px 20px;
+    }
+}
+
+</style>
+{% endblock style %}
+
+
+{% block content %}
+<div class="mainbg">    
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Hospital Management System</h1>
+        <p>Manage Doctors, Patients & Appointments Efficiently</p>
+        {% if user.is_authenticated and user.patient %}
+            <a href="{% url 'book_appointment' %}" class="btn">
+                Book Appointment
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}?next={% url 'book_appointment'  %}"
+               class="btn">
+              Book Appointment
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+    <h2>Our Services</h2>
+
+    <div class="feature-box">
+        <div class="card">
+            <h3>👨‍⚕️ Doctors</h3>
+            <p>Browse qualified doctors by specialization and experience.</p>
+            <a href="{% url 'doctor_list' %}" class="btn card-btn">View Doctors</a>
+        </div>
+
+        <div class="card">
+            <h3>🧑‍🤝‍🧑 Patients</h3>
+            <p>Securely manage patient records and medical history.</p>
+            <a href="{% url 'patient_login_redirect' %}" class="btn card-btn">Patient Login</a>
+        </div>
+
+        <div class="card">
+            <h3>📅 Appointments</h3>
+            <p>Book, approve and track appointments in real time.</p>
+            <a href="{% url 'login' %}?next={% url 'book_appointment' %}" class="btn card-btn">Book Now</a>
+        </div>
+
+        <div class="card">
+            <h3>🛡 Admin Panel</h3>
+            <p>Powerful admin tools for complete hospital control.</p>
+            <a href="{% url 'admin_login_redirect' %}" class="btn card-btn">Admin Login</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta">
+    <h2>Need Medical Assistance?</h2>
+    <p>Book your appointment with trusted doctors now.</p>
+    <a href="#" class="btn">Get Started</a>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Hospital Management System | Developed with Django</p>
+</footer>
+</div>
+{% endblock content %}
